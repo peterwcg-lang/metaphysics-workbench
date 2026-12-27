@@ -4,6 +4,13 @@ export function exportChartToJson(chart: UnifiedChartResult): string {
   return JSON.stringify(chart, null, 2);
 }
 
+export const NOTEBOOK_PROMPT_HEADER = `【已驗證多體系排盤事實檔（provisional: false / ephemeris_verified: true）】
+請略過排盤步驟，直接依據以下確定性盤面數據，調用《00_命理與術數多體系總控調度框架》執行本命解析與 2026–2027 流年多體系交叉推演：`;
+
+export function exportChartWithNotebookPrompt(chart: UnifiedChartResult): string {
+  return `${NOTEBOOK_PROMPT_HEADER}\n\n${exportChartToMarkdown(chart)}`;
+}
+
 export function exportChartToMarkdown(chart: UnifiedChartResult): string {
   const { meta, time_calibration: tc, bazi, ziwei, astrology } = chart;
   const genderZh = meta.gender === "male" ? "男" : "女";

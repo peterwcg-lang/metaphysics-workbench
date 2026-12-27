@@ -19,7 +19,7 @@ const DEFAULT_INPUT: ChartInput = {
   birthDate: "1990-05-15",
   birthTime: "14:30",
   unknownTime: false,
-  locationName: "台北",
+  locationName: "台北市",
   latitude: 25.033,
   longitude: 121.5654,
   timezoneOffset: 8,
