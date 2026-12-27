@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Compass, Grid2X2, Sparkles, Star } from "lucide-react";
+import { Compass, Grid2X2, Hash, Sparkles, Star } from "lucide-react";
 import { generateUnifiedChart } from "@/lib/chartEngine";
 import { ChartInput, UnifiedChartResult } from "@/lib/types";
 import { AstrologyTab } from "./AstrologyTab";
@@ -9,9 +9,10 @@ import { BaziTab } from "./BaziTab";
 import { CalibrationCard } from "./CalibrationCard";
 import { ExportDrawer } from "./ExportDrawer";
 import { InputPanel } from "./InputPanel";
+import { NumerologyTab } from "./NumerologyTab";
 import { ZiweiTab } from "./ZiweiTab";
 
-type ActiveTab = "bazi" | "ziwei" | "astrology";
+type ActiveTab = "bazi" | "ziwei" | "astrology" | "numerology";
 
 const DEFAULT_INPUT: ChartInput = {
   name: "範例個案",
@@ -51,6 +52,7 @@ export function WorkbenchClient() {
       { id: "bazi" as const, label: "子平八字", icon: Compass },
       { id: "ziwei" as const, label: "紫微斗數", icon: Grid2X2 },
       { id: "astrology" as const, label: "西洋占星", icon: Star },
+      { id: "numerology" as const, label: "全字圖", icon: Hash },
     ],
     []
   );
@@ -139,6 +141,9 @@ export function WorkbenchClient() {
                 {activeTab === "bazi" && <BaziTab bazi={chart.bazi} />}
                 {activeTab === "ziwei" && <ZiweiTab ziwei={chart.ziwei} />}
                 {activeTab === "astrology" && <AstrologyTab astrology={chart.astrology} />}
+                {activeTab === "numerology" && (
+                  <NumerologyTab numerology={chart.numerology_hologram} />
+                )}
               </div>
             </section>
           </div>

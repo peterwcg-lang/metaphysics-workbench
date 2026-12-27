@@ -168,6 +168,62 @@ export interface AstrologyResult {
   note?: string;
 }
 
+export interface NumerologyJointCode {
+  index: number;
+  group: string;
+  label: string;
+  code: string;
+  formula: string;
+}
+
+export interface NumerologyAnnualYear {
+  year: number;
+  year_code_k: number;
+  year_code_l: number;
+  year_code_n: number;
+  main_personality: number;
+  formula: string;
+}
+
+export interface NumerologyHologramResult {
+  birth_date_gregorian: string;
+  digits: {
+    A: number;
+    B: number;
+    C: number;
+    D: number;
+    E: number;
+    F: number;
+    G: number;
+    H: number;
+  };
+  inner_seven: {
+    I: number;
+    J: number;
+    K: number;
+    L: number;
+    M: number;
+    N: number;
+    O: number;
+  };
+  main_personality: number;
+  outer_groups: {
+    age_21_40: { W: number; X: number; S: number };
+    age_41_60: { Q: number; P: number; R: number };
+    age_61_plus: { V: number; U: number; T: number };
+  };
+  key_codes: {
+    anchor_code: number;
+    anchor_formula: string;
+    subconscious_code: number;
+    subconscious_formula: string;
+    outer_heart_code: number;
+    outer_heart_formula: string;
+  };
+  joint_codes_12: NumerologyJointCode[];
+  annual_main_personalities: NumerologyAnnualYear[];
+}
+
 export interface UnifiedChartResult {
   meta: {
     schema_version: string;
@@ -183,6 +239,7 @@ export interface UnifiedChartResult {
       bazi: string;
       ziwei: string;
       astrology: string;
+      numerology_hologram: string;
     };
     warnings: ChartWarning[];
   };
@@ -190,4 +247,5 @@ export interface UnifiedChartResult {
   bazi: BaziResult;
   ziwei: ZiweiResult;
   astrology: AstrologyResult;
+  numerology_hologram: NumerologyHologramResult;
 }

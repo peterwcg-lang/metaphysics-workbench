@@ -1,5 +1,6 @@
 import { calculateAstrology } from "./astrologyEngine";
 import { calculateBazi } from "./baziEngine";
+import { calculateNumerologyHologram } from "./numerologyEngine";
 import { calibrateBirthTime } from "./timeCalibration";
 import {
   BaziDayBoundary,
@@ -83,10 +84,11 @@ export function generateUnifiedChart(rawInput: Partial<ChartInput>): UnifiedChar
     input.houseSystem || "whole_sign",
     unknownTime
   );
+  const numerology_hologram = calculateNumerologyHologram(input.birthDate, [2026, 2027]);
 
   return {
     meta: {
-      schema_version: "1.0.0",
+      schema_version: "1.1.0",
       generated_at_utc: new Date().toISOString(),
       subject_name: input.name || "未命名個案",
       gender: input.gender,
@@ -99,6 +101,7 @@ export function generateUnifiedChart(rawInput: Partial<ChartInput>): UnifiedChar
         bazi: "lunar-typescript",
         ziwei: "iztro",
         astrology: "astronomy-engine",
+        numerology_hologram: "deterministic-reduction-v1",
       },
       warnings,
     },
@@ -106,5 +109,6 @@ export function generateUnifiedChart(rawInput: Partial<ChartInput>): UnifiedChar
     bazi,
     ziwei,
     astrology,
+    numerology_hologram,
   };
 }

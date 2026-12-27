@@ -12,7 +12,7 @@ export function exportChartWithNotebookPrompt(chart: UnifiedChartResult): string
 }
 
 export function exportChartToMarkdown(chart: UnifiedChartResult): string {
-  const { meta, time_calibration: tc, bazi, ziwei, astrology } = chart;
+  const { meta, time_calibration: tc, bazi, ziwei, astrology, numerology_hologram: num } = chart;
   const genderZh = meta.gender === "male" ? "男" : "女";
   const boundaryZh =
     meta.bazi_day_boundary === "zi_chu_23_00"
@@ -187,6 +187,51 @@ export function exportChartToMarkdown(chart: UnifiedChartResult): string {
         `| ${asp.planet1} | ${asp.aspect} | ${asp.planet2} | ${asp.actual_angle.toFixed(2)}° | ±${asp.orb.toFixed(2)}° |`
       );
     }
+  }
+
+  // 五、全字圖（生命密碼全息圖）
+  const d = num.digits;
+  const inn = num.inner_seven;
+  const og = num.outer_groups;
+  const kc = num.key_codes;
+
+  lines.push(
+    "",
+    "## 五、全字圖（生命密碼全息圖・純加法計算）",
+    "",
+    `- **公曆日期拆解**：日 \`${d.A}${d.B}\`（A=${d.A}, B=${d.B}）｜月 \`${d.C}${d.D}\`（C=${d.C}, D=${d.D}）｜年 \`${d.E}${d.F}${d.G}${d.H}\`（E=${d.E}, F=${d.F}, G=${d.G}, H=${d.H}）`,
+    `- **主性格（O 碼）**：**${num.main_personality} 號人**`,
+    `- **內七碼**：\`I=${inn.I}\`、\`J=${inn.J}\`、\`K=${inn.K}\`、\`L=${inn.L}\`、\`M=${inn.M}\`、\`N=${inn.N}\`、\`O=${inn.O}\``,
+    "",
+    "### 外三組與關鍵碼",
+    "",
+    "| 項目 | 計算公式與數值 |",
+    "| :--- | :--- |",
+    `| 21–40 歲外組 | W(J+M)=${og.age_21_40.W}、X(I+M)=${og.age_21_40.X}、**S(X+W)=${og.age_21_40.S}** |`,
+    `| 41–60 歲外組 | Q(N+O)=${og.age_41_60.Q}、P(M+O)=${og.age_41_60.P}、**R(Q+P)=${og.age_41_60.R}** |`,
+    `| 61 歲後外組 | V(K+N)=${og.age_61_plus.V}、U(L+N)=${og.age_61_plus.U}、**T(V+U)=${og.age_61_plus.T}** |`,
+    `| 坐鎮碼（O+M+N） | **${kc.anchor_code}**（${kc.anchor_formula}） |`,
+    `| 潛意識碼（I+L+O） | **${kc.subconscious_code}**（${kc.subconscious_formula}） |`,
+    `| 外心碼（S+R+T） | **${kc.outer_heart_code}**（${kc.outer_heart_formula}） |`,
+    "",
+    "### 12 組聯合密碼",
+    "",
+    "| 編號 | 所屬區段 | 位置 | 聯合密碼 | 計算式 |",
+    "| :---: | :--- | :---: | :---: | :---: |"
+  );
+  for (const jc of num.joint_codes_12) {
+    lines.push(`| ${jc.index} | ${jc.group} | ${jc.label} | **${jc.code}** | ${jc.formula} |`);
+  }
+
+  lines.push(
+    "",
+    "### 目標流年主性格（2026–2027）",
+    "",
+    "| 流年 | 流年主性格 | 推算公式 |",
+    "| :---: | :---: | :--- |"
+  );
+  for (const ay of num.annual_main_personalities) {
+    lines.push(`| ${ay.year} 年 | **${ay.main_personality} 號流年** | ${ay.formula} |`);
   }
 
   lines.push("");
